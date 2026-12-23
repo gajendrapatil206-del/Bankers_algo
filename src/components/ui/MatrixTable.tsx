@@ -37,26 +37,20 @@ export const MatrixTable: React.FC<MatrixTableProps> = ({
 }) => {
   const rowHighlightClass =
     highlightTone === 'emerald'
-      ? 'bg-emerald-50/80'
+      ? 'bg-[#4ECDC4]/20'
       : highlightTone === 'rose'
-        ? 'bg-red-50/80'
+        ? 'bg-[#FF6B6B]/15'
         : highlightTone === 'amber'
-          ? 'bg-amber-50/80'
-          : 'bg-neutral-100';
+          ? 'bg-[#FFE66D]/30'
+          : 'bg-[#87CEEB]/25';
 
   return (
-    <div
-      className={`border ${
-        editable
-          ? 'border-neutral-300 bg-white'
-          : 'border-neutral-200 bg-[#FAFAF8]'
-      } overflow-hidden`}
-    >
-      <div className="px-4 py-3 border-b border-neutral-200 bg-white flex items-center justify-between gap-2">
+    <div className="rounded-3xl bg-white shadow-[0_10px_30px_rgba(31,41,55,0.08),inset_0_-4px_0_rgba(31,41,55,0.06)] overflow-hidden">
+      <div className="px-5 py-4 border-b border-slate-100 bg-white flex items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-bold tracking-tight text-neutral-950">{title}</h3>
+          <h3 className="text-sm font-extrabold tracking-tight text-[#1F2937]">{title}</h3>
           {subtitle && (
-            <p className="text-xs text-neutral-500 mt-0.5">{subtitle}</p>
+            <p className="text-xs text-[#4B5563] mt-0.5">{subtitle}</p>
           )}
         </div>
         {badge}
@@ -65,21 +59,21 @@ export const MatrixTable: React.FC<MatrixTableProps> = ({
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <thead>
-            <tr className="border-b border-neutral-200 bg-neutral-100">
-              <th className="px-3 py-2 text-left text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-600 sticky left-0 bg-neutral-100 z-10 min-w-[84px]">
+            <tr className="border-b border-slate-100 bg-[#E8F4F8]/80">
+              <th className="px-4 py-2.5 text-left text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4B5563] sticky left-0 bg-[#E8F4F8] z-10 min-w-[88px]">
                 Process
               </th>
               {resourceNames.map((resName, j) => (
                 <th
                   key={`col-${j}`}
-                  className="px-2.5 py-2 text-center text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-700 min-w-[68px]"
+                  className="px-2.5 py-2.5 text-center text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#1F2937] min-w-[72px]"
                 >
                   {resName}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-neutral-200">
+          <tbody className="divide-y divide-slate-100">
             {processNames.map((procName, i) => {
               const isRowHighlighted = highlightedRow === i;
               const procError = fieldErrors?.[`processNames-${i}`];
@@ -87,10 +81,10 @@ export const MatrixTable: React.FC<MatrixTableProps> = ({
                 <tr
                   key={`row-${i}`}
                   className={`transition-colors ${
-                    isRowHighlighted ? rowHighlightClass : 'hover:bg-neutral-50'
+                    isRowHighlighted ? rowHighlightClass : 'hover:bg-[#FFF5F5]/70'
                   }`}
                 >
-                  <td className="px-3 py-2 font-mono font-semibold text-neutral-900 sticky left-0 bg-inherit z-10">
+                  <td className="px-4 py-2.5 font-mono font-bold text-[#1F2937] sticky left-0 bg-inherit z-10">
                     {onProcessRename ? (
                       <div>
                         <input
@@ -98,14 +92,14 @@ export const MatrixTable: React.FC<MatrixTableProps> = ({
                           value={procName}
                           aria-label={`Process ${i + 1} name`}
                           onChange={(e) => onProcessRename(i, e.target.value)}
-                          className={`w-20 px-2 py-1 text-xs font-mono border bg-white focus:outline-none focus:ring-1 ${
+                          className={`tactile-input w-20 px-2.5 py-1.5 text-xs font-mono font-semibold ${
                             procError
-                              ? 'border-[#DC2626] focus:ring-[#DC2626]'
-                              : 'border-neutral-300 focus:border-neutral-950 focus:ring-neutral-950'
+                              ? '!border-[#C81E1E] !bg-[#FFF5F5] focus:!ring-[#C81E1E]'
+                              : ''
                           }`}
                         />
                         {procError && (
-                          <p className="text-[10px] text-[#DC2626] mt-0.5 leading-tight">
+                          <p className="text-[10px] font-medium text-[#C81E1E] mt-1 leading-tight">
                             {procError}
                           </p>
                         )}
@@ -127,7 +121,7 @@ export const MatrixTable: React.FC<MatrixTableProps> = ({
                       diffVal !== undefined && diffVal !== numericValue;
 
                     return (
-                      <td key={key} className="px-2 py-1.5 text-center align-top">
+                      <td key={key} className="px-2 py-2 text-center align-top">
                         {editable ? (
                           <div>
                             <input
@@ -138,15 +132,15 @@ export const MatrixTable: React.FC<MatrixTableProps> = ({
                               aria-label={`${title} ${procName} Resource ${resName}`}
                               value={displayValue}
                               onChange={(e) => onCellChange?.(i, j, e.target.value)}
-                              className={`w-16 px-2 py-1.5 text-center font-mono text-sm border transition-colors bg-white text-neutral-950 focus:outline-none focus:ring-1 ${
+                              className={`tactile-input w-16 px-2 py-1.5 text-center font-mono text-sm font-semibold ${
                                 err
-                                  ? 'border-[#DC2626] bg-red-50/50 focus:ring-[#DC2626]'
-                                  : 'border-neutral-300 focus:border-neutral-950 focus:ring-neutral-950'
+                                  ? '!border-[#C81E1E] !bg-[#FFF5F5]'
+                                  : ''
                               }`}
                             />
                             {err && (
                               <p
-                                className="text-[10px] text-[#DC2626] mt-1 max-w-[96px] mx-auto leading-tight text-left"
+                                className="text-[10px] font-medium text-[#C81E1E] mt-1 max-w-[96px] mx-auto leading-tight text-left"
                                 role="alert"
                               >
                                 {err}
@@ -155,10 +149,10 @@ export const MatrixTable: React.FC<MatrixTableProps> = ({
                           </div>
                         ) : (
                           <span
-                            className={`inline-flex items-center justify-center min-w-[2.5rem] px-2 py-1 font-mono text-sm tabular-nums ${
+                            className={`inline-flex items-center justify-center min-w-[2.5rem] px-2.5 py-1 rounded-xl font-mono text-sm tabular-nums ${
                               changed
-                                ? 'bg-amber-100 text-amber-900 font-semibold border border-amber-400'
-                                : 'text-neutral-800'
+                                ? 'bg-[#FFE66D]/75 text-[#1F2937] font-bold shadow-[inset_0_-2px_0_rgba(31,41,55,0.1)]'
+                                : 'text-[#1F2937] font-medium'
                             }`}
                           >
                             {numericValue}

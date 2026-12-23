@@ -2,32 +2,157 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --coral: #FF6B6B;
+  --sunshine: #FFE66D;
+  --sky: #87CEEB;
+  --teal: #4ECDC4;
+  --bubblegum: #FF9ECD;
+  --ink: #1F2937;
+  --muted: #4B5563;
+  --spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
 @layer base {
   html {
-    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     color-scheme: light;
   }
 
   body {
-    @apply bg-[#F6F6F4] text-[#0A0A0A] antialiased;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #E8F4F8 0%, #FFF5F5 100%);
+    color: var(--ink);
   }
 }
 
-/* Custom hairline scrollbars for matrix tables and panels */
+@layer components {
+  /* Soft, pressable clay card */
+  .card {
+    background: #FFFFFF;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow:
+      0 10px 30px rgba(31, 41, 55, 0.08),
+      inset 0 -4px 0 rgba(31, 41, 55, 0.06);
+    transition: transform 0.15s var(--spring), box-shadow 0.15s ease;
+  }
+
+  .card:active {
+    transform: scale(0.985);
+  }
+
+  /* Secondary squishy pill button */
+  .button {
+    border: 0;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    background: #FFFFFF;
+    color: #C81E1E;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow:
+      0 4px 12px rgba(255, 107, 107, 0.28),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.06);
+    transition: transform 0.15s var(--spring), box-shadow 0.15s ease;
+  }
+
+  .button:hover:not(:disabled) {
+    animation: squish-bounce 0.5s var(--spring);
+  }
+
+  .button:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  /* Primary glossy jelly button */
+  .button--primary {
+    background:
+      radial-gradient(ellipse 60% 45% at 35% 20%, rgba(255, 255, 255, 0.65), transparent 70%),
+      linear-gradient(135deg, var(--coral), var(--sunshine));
+    color: var(--ink);
+    box-shadow:
+      0 6px 16px rgba(255, 107, 107, 0.4),
+      inset 0 6px 8px rgba(255, 255, 255, 0.6),
+      inset 0 -4px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  /* Accent tactile button (Teal -> Sky) for secondary actions like Reset/Step */
+  .button--teal {
+    background:
+      radial-gradient(ellipse 60% 45% at 35% 20%, rgba(255, 255, 255, 0.6), transparent 70%),
+      linear-gradient(135deg, var(--teal), var(--sky));
+    color: var(--ink);
+    box-shadow:
+      0 6px 16px rgba(78, 205, 196, 0.35),
+      inset 0 6px 8px rgba(255, 255, 255, 0.55),
+      inset 0 -4px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  /* Recessed clay input for matrix cells */
+  .tactile-input {
+    background: #F8FAFC;
+    color: var(--ink);
+    border: 2px solid #E2E8F0;
+    border-radius: 0.875rem;
+    box-shadow: inset 0 2px 4px rgba(31, 41, 55, 0.06);
+    transition: border-color 0.15s ease, transform 0.15s var(--spring);
+  }
+
+  .tactile-input:focus {
+    outline: none;
+    border-color: var(--coral);
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.25);
+  }
+}
+
+@keyframes squish-bounce {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(1.08, 0.92); }
+  60% { transform: scale(0.96, 1.04); }
+}
+
+/* Soft pill scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F6F6F4;
+  background: rgba(232, 244, 248, 0.6);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4D4D4;
+  background: #CBD5E1;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #737373;
+  background: var(--coral);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .button:hover:not(:disabled) {
+    animation: none;
+  }
+  .card,
+  .button,
+  .tactile-input {
+    transition: none;
+  }
+  .card:active,
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+}
